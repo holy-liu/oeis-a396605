@@ -1,0 +1,25 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+lean -o Colmant.olean Colmant.lean
+exit 0
+lean Audit.lean
+def Colmant.a : ℕ → ℕ :=
+fun n => if h : (divs n).Nonempty then (divs n).inf' h (gap n) else 0
+def Colmant.band : ℕ → ℕ → Prop :=
+fun q n => 2 ≤ n ∧ a n + q * (q - 1) = n
+def Colmant.fiber : ℕ → Set ℕ :=
+fun v => {n | 2 ≤ n ∧ a n = v}
+Colmant.conjecture_1_18 {q n : ℕ} (hq : Nat.Prime q) (h : band q n) (hc : q ^ 3 < n) : ∃ r, Nat.Prime r ∧ n = q * r
+Colmant.exceptions_finite {q : ℕ} (hq : Nat.Prime q) : {n | band q n ∧ ¬∃ r, Nat.Prime r ∧ n = q * r}.Finite
+Colmant.cubic_sharp {q : ℕ} (hq : Nat.Prime q) (h3 : 3 ≤ q) : band q (q ^ 3) ∧ ¬∃ r, Nat.Prime r ∧ q ^ 3 = q * r
+Colmant.refined_bound {v : ℕ} (hv : 2 ≤ v) : (fiber v).ncard ≤ (divs v).card + {d ∈ divs v | v < weight d}.card
+Colmant.conjecture_1_25 {v : ℕ} (hv : 2 ≤ v) : (fiber v).ncard = 2 * (v.divisors.card - 1) ↔ Nat.Prime v ∧ v ≠ 2
+Colmant.equality_all_positive {v : ℕ} (hv : 1 ≤ v) :
+  (fiber v).ncard = 2 * (v.divisors.card - 1) ↔ v = 1 ∨ Nat.Prime v ∧ v ≠ 2
+'Colmant.conjecture_1_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Colmant.exceptions_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Colmant.cubic_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Colmant.refined_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Colmant.conjecture_1_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Colmant.equality_all_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

@@ -1,0 +1,10 @@
+OEIS b-file matched exactly for 2 <= n <= 1000 (999 values).
+Band members through n = 1000000: 264015. All pass the cubic bound.
+q =  2   exceptions = [2]
+q =  3   exceptions = [27]
+q =  5   exceptions = [20, 30, 125]
+q =  7   exceptions = [42, 56, 147, 175, 245, 343]
+q = 11   exceptions = [110, 132, 154, 275, 297, 363, 385, 539, 605, 847, 1331]
+Cubic sharpness checked for 24 odd primes.
+Refined bound and equality classification verified for 1 <= v <= 1000.
+All finite checks passed. General proofs are in Colmant.lean.

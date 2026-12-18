@@ -1,0 +1,115 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,booktabs,fancyhdr}
+\definecolor{deep}{HTML}{00655D}
+\definecolor{ink}{HTML}{182F41}
+\usepackage[colorlinks=true,urlcolor=deep,linkcolor=deep]{hyperref}
+\hypersetup{pdfauthor={Zhipeng Liu},pdftitle={A sharp cubic cutoff and an equality criterion for OEIS A396605}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{deep}\textbf{A396605}\quad ELEMENTARY NUMBER THEORY}
+\fancyhead[R]{\sffamily\small\color{ink}18 December 2026}
+\fancyfoot[L]{\sffamily\small\color{deep}Zhipeng Liu\quad / \quad AI-assisted research note}
+\fancyfoot[R]{\sffamily\small\thepage\quad / \quad 2}
+\renewcommand{\headrulewidth}{.4pt}
+\linespread{1.07}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.60em}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\large\color{deep}#1}\par}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\W}{W}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\ph}{\varphi}
+\begin{document}
+\raggedbottom
+{\sffamily\bfseries\LARGE\color{ink}A sharp cubic cutoff and an equality\\[2pt] criterion for OEIS A396605\par}
+{\color{deep}\sffamily Zhipeng Liu \quad / \quad On two conjectures of Pierre Colmant \quad / \quad Chapter 1, nos.\ 1.18 and 1.25\par}
+Write $\W(d)=d\ph(d)$, where $\ph$ is Euler's totient. For integers $n\ge2$ and primes $q$, put
+\[
+ a(n)=\min_{\substack{d\mid n\\ d>1}}|n-\W(d)|,\qquad
+ C=q(q-1),\qquad B_q=\{n\ge2:a(n)=n-C\}.
+\]
+We prove the proposed cutoff for $B_q$ and determine exactly when the bound on the number of preimages is attained. The results use the definitions in [1, pp.~2, 5--7].
+
+\topic{1\quad The last exception in a band}
+\lead{Theorem 1 (Conjecture 1.18).} If $n\in B_q$ and $n>q^3$, then $n=qr$ for some prime $r$. For every odd prime $q$, the largest exception is $q^3$.
+
+\lead{Proof.} Take $n\in B_q$ and a minimizing divisor $d$. Then $d\mid n$ and $d\mid a(n)$, so $d\mid C$. Also $\W(d)\ge C$ since $|n-\W(d)|=n-C$. If $q\nmid d$, then $d\mid q-1$ and $\W(d)\le(q-1)^2<C$. Hence $q\mid n$.
+
+Assume $n>q^3$ and write $n=qs$, so $s>q^2$. A divisor $e>1$ of $n$ beats this gap whenever
+\[
+                 C<\W(e)<2n-C. \tag{1}
+\]
+In particular, $C<\W(e)$ and $e^2\le n$ suffice. We use $\W(xy)\ge\W(x)\W(y)$, which follows from the prime product for $\ph$, also when $x,y$ share factors.
+
+Suppose $s$ is composite. Let $p$ be its least prime divisor and write $s=pt$, with $p\le t$. If $p>q$, then $e=p$ works since $p^2\le s$ and $p(p-1)>C$. Thus $p\le q$, so $t>q$.
+
+\lead{If $t$ is prime,} choose the smaller of $t$ and $qp$. Both have weight greater than $C$ since $\W(qp)\ge C\W(p)>C$, and their product is $n$.
+
+\lead{If $t$ is composite,} write $t=ru$ where $r$ is its least prime divisor. Then $p\le r\le u$. For $p^2<2q$, take $e=qp$. The lower bound holds as before, and integrality gives
+\[
+  \W(qp)+C\le q^2(p^2+1)\le 2q^3<2n.
+\]
+For $p^2\ge2q$, choose $e=pr$. Now $pr\le qu$, so $(pr)^2\le n$, and
+\[
+  \W(pr)\ge p(p-1)r(r-1)\ge q^2>C,
+\]
+since $p(p-1)\ge p^2/2$. In every case (1) contradicts $n\in B_q$. Thus $s$ is prime.
+
+For $q\ge3$ and $n=q^3$, the divisor $q$ gives the gap $n-C$. The other eligible divisors $q^2,q^3$ have weight at least $\W(q^2)=q^3(q-1)\ge2n$. Thus $q^3\in B_q$, and its quotient by $q$ is composite. \hfill$\square$
+
+{\small
+\begin{center}
+\begin{tabular*}{0.88\textwidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Prime $q$ & $B_q$ with all $qr$ ($r$ prime) removed & Maximum\\
+\midrule
+$3$ & $27$ & $3^3$\\
+$5$ & $20,\ 30,\ 125$ & $5^3$\\
+$7$ & $42,\ 56,\ 147,\ 175,\ 245,\ 343$ & $7^3$\\
+\bottomrule
+\end{tabular*}
+\end{center}}
+\newpage
+\topic{2\quad When does the preimage bound become an equality?}
+For $v\ge1$, let $F(v)=\{n\ge2:a(n)=v\}$ and $D_v=\{d>1:d\mid v\}$. Write $\tau(v)$ for the number of positive divisors of $v$, so $|D_v|=\tau(v)-1$.
+
+\lead{Theorem 2 (Conjecture 1.25 with the endpoint specified).} For $v\ge1$,
+\[
+ \begin{split}
+ |F(v)| &\le |D_v|+\#\{d\in D_v:\W(d)>v\}\le2(\tau(v)-1),\\[3pt]
+ |F(v)| &= 2(\tau(v)-1)\quad\Longleftrightarrow\quad
+ v=1\ \text{or}\ v\ \text{is an odd prime}.
+ \end{split}
+\]
+In particular the stated odd-prime criterion holds for every $v\ge2$. On the domain $v\ge1$ of [1, Proposition 1.23], the empty fiber at $v=1$ also gives equality.
+
+\lead{Proof.} If $a(n)=v$, any minimizing divisor $d$ divides $v$ and
+\[
+                       n=\W(d)+v\quad\text{or}\quad n=\W(d)-v.
+\]
+This is Colmant's candidate argument [1, Proposition 1.23]. The second choice requires $\W(d)>v$, which gives the refined bound. If $v$ is composite, its least prime factor $p$ satisfies
+\[
+                  \W(p)=p(p-1)<p^2\le v.
+\]
+Thus at least one of the $2|D_v|$ choices is lost. The same holds for $v=2$ because $\W(2)=2$. For $v=1$ there are no choices, and both sides of the original bound vanish.
+
+For completeness, we verify the odd-prime case of [1, Theorem 1.20 and Corollary 1.24]. Let $v=q$ be an odd prime. The only candidates are $q^2$ and $q(q-2)$, and in each the divisor $q$ gives gap $q$. A divisor $d=qb$ with $b>1$ satisfies
+\[
+                  \W(d)\ge 2q(q-1)\ge q^2+q,
+\]
+so it cannot give a smaller gap. Any remaining divisor $d>1$ coprime to $q$ can occur only for $n=q(q-2)$, where $d\mid q-2$. This requires $q\ge5$ and gives
+\[
+                  n-\W(d)\ge q(q-2)-(q-2)^2=2(q-2)\ge q.
+\]
+Both candidates therefore work, as claimed. \hfill$\square$
+
+\topic{Verification and sources}
+The file \href{https://github.com/holy-liu/oeis-a396605/blob/main/Colmant.lean}{\texttt{Colmant.lean}} proves both theorems from the minimum defining $a$, including sharpness and the endpoint. The proofs \texttt{conjecture\_1\_18}, \texttt{cubic\_sharp} and \texttt{equality\_all\_positive} use no numerical assumptions.
+
+ OpenAI Codex assisted with the proofs, text, Lean code and Python checks. The optional Python sieve checks the OEIS table through $n=1000$ and all bands through $n=10^6$. It also checks complete fibers for $1\le v\le1000$, since any such preimage satisfies $n\le v(v-1)+v=v^2$.
+
+{\small
+[1]\quad Pierre Colmant, \emph{Recherches sur les suites d'entiers}, November 2026, Chapter 1, especially pp.~5--7. \href{https://doi.org/10.5281/zenodo.24661515}{doi:10.5281/zenodo.24661515}. Conjectures 1.18 and 1.25 appear on printed pages 6 and 7, respectively.
+
+[2]\quad Pierre Colmant, \href{https://oeis.org/A396605}{OEIS A396605}, 2026. The separate question on the density of zeros is outside the scope of this note.
+}
+\end{document}
